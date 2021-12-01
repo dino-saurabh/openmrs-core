@@ -12,14 +12,30 @@ package org.openmrs;
 import org.openmrs.attribute.Attribute;
 import org.openmrs.attribute.BaseAttribute;
 
+import javax.persistence.Access;
+import javax.persistence.AccessType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
 /**
  * A value for a user-defined {@link ProviderAttributeType} that is stored on a {@link Provider}.
  *
  * @see Attribute
  * @since 1.9
  */
+@Entity
+@Table(name = "provider_attribute")
 public class ProviderAttribute extends BaseAttribute<ProviderAttributeType, Provider> implements Attribute<ProviderAttributeType, Provider> {
-	
+
+	@Id
+	@Column(name = "provider_attribute_id")
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer providerAttributeId;
 	
 	public Integer getProviderAttributeId() {
@@ -47,5 +63,30 @@ public class ProviderAttribute extends BaseAttribute<ProviderAttributeType, Prov
 	public void setId(Integer id) {
 		setProviderAttributeId(id);
 	}
-	
+
+	@Override
+	@Access(AccessType.PROPERTY)
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "provider_id")
+	public Provider getOwner() {
+		return super.getOwner();
+	}
+
+	@Override
+	public void setOwner(Provider owner) {
+		super.setOwner(owner);
+	}
+
+	@Override
+	@Access(AccessType.PROPERTY)
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "attribute_type_id")
+	public ProviderAttributeType getAttributeType() {
+		return super.getAttributeType();
+	}
+
+	@Override
+	public void setAttributeType(ProviderAttributeType attributeType) {
+		super.setAttributeType(attributeType);
+	}
 }
